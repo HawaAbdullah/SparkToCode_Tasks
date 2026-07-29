@@ -2,10 +2,11 @@ namespace EFCoreProjectt.Models;
 
 public class Employee
 {
-    public int EID { get; set; }
-    public string Name { get; set; }
-    public int Age { get; set; }
-    public double Salary { get; set; }
+    public int EmployeeID { get; set; }
+    public int EmpSsn { get; set; }
+    public string EmpName { get; set; }
+    public int EmpAge { get; set; }
+    public double EmpSalary { get; set; }
     
 
 }
