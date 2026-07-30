@@ -26,7 +26,10 @@ public class Program
         context.employees.Add(e1);
         context.SaveChanges();
         
+        
         //Delete employee
+        
+        
 
         Console.WriteLine("Enter employee ID: ");
         int id = int.Parse(Console.ReadLine());
@@ -40,6 +43,8 @@ public class Program
             context.employees.Remove(employee);
             context.SaveChanges();
         }
+        
+        
         
        
         
