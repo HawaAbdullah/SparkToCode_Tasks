@@ -221,6 +221,40 @@ class Program
         Console.WriteLine("Order placed successfully!");
     }
     
+    void ViewMyOrders()
+    {
+        if (LogInUserId == 0)
+        {
+            Console.WriteLine("Please login first.");
+            return;
+        }
+
+
+        Console.WriteLine("My Orders ");
+
+
+        var orders = context.Orders
+            .Where(o => o.UserId == LogInUserId)
+            .ToList();
+
+
+        if (!orders.Any())
+        {
+            Console.WriteLine("You don't have any orders.");
+            return;
+        }
+
+
+        foreach (var order in orders)
+        {
+            Console.WriteLine("----------------------");
+            Console.WriteLine($"Order ID: {order.OrderId}");
+            Console.WriteLine($"Order Number: {order.OrderNumber}");
+            Console.WriteLine($"Product Name: {order.ProductName}");
+            Console.WriteLine($"Order Price: {order.OrderPrice}");
+        }
+    }
+    
     static void Main(string[] args)
     {
         Program p = new Program();
