@@ -19,11 +19,6 @@ class Program
         Console.Write("Enter Email: ");
         string email = Console.ReadLine();
 
-
-        Console.Write("Enter Password: ");
-        string password = Console.ReadLine();
-
-
         Console.Write("Enter Phone Number: ");
         string phone = Console.ReadLine();
 
