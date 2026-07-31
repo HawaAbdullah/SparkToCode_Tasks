@@ -294,6 +294,57 @@ class Program
             Console.WriteLine("\nNo review available for this order.");
         }
     }
+    void AddReview()
+    {
+        if (LogInUserId == 0)
+        {
+            Console.WriteLine("Please login first.");
+            return;
+        }
+
+
+        Console.WriteLine("\n===== Add Review =====");
+
+
+        Console.Write("Enter Order ID: ");
+        int orderId = int.Parse(Console.ReadLine());
+
+
+        Order order = context.Orders
+            .FirstOrDefault(o => o.OrderId == orderId && o.UserId == LogInUserId);
+
+
+        if (order == null)
+        {
+            Console.WriteLine("Order not found or it does not belong to you.");
+            return;
+        }
+
+
+
+        Console.Write("Enter Product ID: ");
+        int productId = int.Parse(Console.ReadLine());
+
+
+        Review review = new Review
+        {
+            R_ProductId = productId
+        };
+
+
+        context.Reviews.Add(review);
+
+        context.SaveChanges();
+
+
+
+        order.ReviewId = review.R_Id;
+
+        context.SaveChanges();
+
+
+        Console.WriteLine("Review added successfully!");
+    }
     
     static void Main(string[] args)
     {
