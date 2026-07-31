@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EFCoreProjectt.Models;
 
@@ -10,6 +11,11 @@ public class Employee
     public string EmpName { get; set; }
     public int EmpAge { get; set; }
     public double EmpSalary { get; set; }
+    [ForeignKey("DeptEmp")]
+    
+    public int DeptID {  get;set; }
+    
+    public Department DeptEmp { get; set; }
     
 
 }
