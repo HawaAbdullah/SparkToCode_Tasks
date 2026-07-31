@@ -4,8 +4,8 @@ namespace EFCoreTask2;
 
 class Program
 {
-    public ProjectContext context =new ProjectContext();
-    public int LogInUserId = 0;
+    static ProjectContext context = new ProjectContext();
+    static int LogInUserId = 0;
 
     void RegisterUser()
     {
@@ -381,14 +381,85 @@ class Program
     }
     static void Main(string[] args)
     {
-        Program p = new Program();
+        Program app = new Program();
 
-        p.RegisterUser();
-        p.AddCategory();
-        p.AddProduct();
-        p.ViewAllProducts();
-        
-        
+        bool exit = false;
 
-}
-}
+        while (!exit)
+        {
+            Console.WriteLine("\n===== E-Commerce App =====");
+            Console.WriteLine("1. Register User");
+            Console.WriteLine("2. Login");
+            Console.WriteLine("3. Add Category");
+            Console.WriteLine("4. Add Product");
+            Console.WriteLine("5. View Products");
+            Console.WriteLine("6. Place Order");
+            Console.WriteLine("7. View My Orders");
+            Console.WriteLine("8. View Order Details");
+            Console.WriteLine("9. Add Review");
+            Console.WriteLine("10. View Reviews");
+            Console.WriteLine("11. Logout");
+            Console.WriteLine("0. Exit");
+
+
+            Console.Write("Choose: ");
+            int choice = int.Parse(Console.ReadLine());
+
+
+            switch(choice)
+            {
+                case 1:
+                    app.RegisterUser();
+                    break;
+
+                case 2:
+                    app.Login();
+                    break;
+
+                case 3:
+                    app.AddCategory();
+                    break;
+
+                case 4:
+                    app.AddProduct();
+                    break;
+
+                case 5:
+                    app.ViewAllProducts();
+                    break;
+
+                case 6:
+                    app.PlaceOrder();
+                    break;
+
+                case 7:
+                    app.ViewMyOrders();
+                    break;
+
+                case 8:
+                    app.ViewOrderDetails();
+                    break;
+
+                case 9:
+                    app.AddReview();
+                    break;
+
+                case 10:
+                    app.ViewReviewsForProduct();
+                    break;
+
+                case 11:
+                    app.Logout();
+                    break;
+
+                case 0:
+                    exit = true;
+                    Console.WriteLine("Goodbye!");
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid option.");
+                    break;
+            }
+        }
+        }}
