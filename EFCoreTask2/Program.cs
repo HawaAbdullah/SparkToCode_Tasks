@@ -373,6 +373,12 @@ class Program
             Console.WriteLine($"Product ID: {review.R_ProductId}");
         }
     }
+    void Logout()
+    {
+        LogInUserId = 0;
+
+        Console.WriteLine("Logged out successfully.");
+    }
     static void Main(string[] args)
     {
         Program p = new Program();
