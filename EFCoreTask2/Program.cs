@@ -4,7 +4,7 @@ namespace EFCoreTask2;
 
 class Program
 {
-    public ProjectContext Context =new ProjectContext();
+    public ProjectContext context =new ProjectContext();
     public int LogInUserId = 0;
 
     void RegisterUser()
@@ -28,8 +28,8 @@ class Program
         { UserName = name,
             UserEmail = email,
              PhoneNo = phone };
-        Context.Users.Add(user);
-        Context.SaveChanges();
+        context.Users.Add(user);
+        context.SaveChanges();
 
 
         Console.WriteLine("User registered successfully!");
@@ -50,7 +50,7 @@ class Program
 
 
 
-        User user = Context.Users
+        User user = context.Users
             .FirstOrDefault(u => u.UserId == userId && u.UserEmail == email);
 
 
@@ -66,6 +66,36 @@ class Program
             Console.WriteLine("Invalid User ID or Email.");
         }
     }
+
+    void AddCategory()
+    {
+        Console.WriteLine("\n===== Add New Category =====");
+
+
+        Console.Write("Enter Category Name: ");
+        string categoryName = Console.ReadLine();
+
+
+        Console.Write("Enter Description: ");
+        string description = Console.ReadLine();
+
+
+
+        Category category = new Category
+        {
+            C_Name = categoryName,
+            C_Description = description
+        };
+
+
+        context.Categories.Add(category);
+
+        context.SaveChanges();
+
+
+        Console.WriteLine("Category added successfully!");
+    }
+    
     
     static void Main(string[] args)
     {
