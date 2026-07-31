@@ -345,7 +345,34 @@ class Program
 
         Console.WriteLine("Review added successfully!");
     }
-    
+    void ViewReviewsForProduct()
+    {
+        Console.WriteLine("\n===== View Reviews For Product =====");
+
+
+        Console.Write("Enter Product ID: ");
+        int productId = int.Parse(Console.ReadLine());
+
+
+        var reviews = context.Reviews
+            .Where(r => r.R_ProductId == productId)
+            .ToList();
+
+
+        if (!reviews.Any())
+        {
+            Console.WriteLine("No reviews found for this product.");
+            return;
+        }
+
+
+        foreach (var review in reviews)
+        {
+            Console.WriteLine("----------------------");
+            Console.WriteLine($"Review ID: {review.R_Id}");
+            Console.WriteLine($"Product ID: {review.R_ProductId}");
+        }
+    }
     static void Main(string[] args)
     {
         Program p = new Program();
