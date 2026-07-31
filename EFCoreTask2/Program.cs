@@ -127,6 +127,30 @@ class Program
 
         Console.WriteLine("Product added successfully!");
     }
+    void ViewAllProducts()
+    {
+        Console.WriteLine(" All Products ");
+
+
+        var products = context.Products.ToList();
+
+
+        if (!products.Any())
+        {
+            Console.WriteLine("No products found.");
+            return;
+        }
+
+
+        foreach (var product in products)
+        {
+            Console.WriteLine("----------------------");
+            Console.WriteLine($"Product ID: {product.ProductId}");
+            Console.WriteLine($"Product Number: {product.ProductNumber}");
+            Console.WriteLine($"Product Name: {product.ProductName}");
+            Console.WriteLine($"Product Price: {product.ProductPrice}");
+        }
+    }
     
     static void Main(string[] args)
     {
