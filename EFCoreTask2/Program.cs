@@ -69,7 +69,7 @@ class Program
 
     void AddCategory()
     {
-        Console.WriteLine("\n===== Add New Category =====");
+        Console.WriteLine(" Add New Category ");
 
 
         Console.Write("Enter Category Name: ");
@@ -95,7 +95,38 @@ class Program
 
         Console.WriteLine("Category added successfully!");
     }
-    
+
+    void AddProduct()
+    {
+        Console.WriteLine(" Add New Product ");
+
+        Console.Write("Enter Product Number: ");
+        int productNumber = int.Parse(Console.ReadLine());
+
+
+        Console.Write("Enter Product Name: ");
+        string productName = Console.ReadLine();
+
+
+        Console.Write("Enter Product Price: ");
+        decimal productPrice = decimal.Parse(Console.ReadLine());
+
+
+        Product product = new Product
+        {
+            ProductNumber = productNumber,
+            ProductName = productName,
+            ProductPrice = productPrice
+        };
+
+
+        context.Products.Add(product);
+
+        context.SaveChanges();
+
+
+        Console.WriteLine("Product added successfully!");
+    }
     
     static void Main(string[] args)
     {
