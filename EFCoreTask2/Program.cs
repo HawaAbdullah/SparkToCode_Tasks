@@ -254,6 +254,46 @@ class Program
             Console.WriteLine($"Order Price: {order.OrderPrice}");
         }
     }
+    void ViewOrderDetails()
+    {
+        Console.WriteLine("\n===== Order Details =====");
+
+
+        Console.Write("Enter Order ID: ");
+        int orderId = int.Parse(Console.ReadLine());
+
+
+        Order order = context.Orders
+            .FirstOrDefault(o => o.OrderId == orderId);
+
+
+        if (order == null)
+        {
+            Console.WriteLine("Order not found.");
+            return;
+        }
+
+
+        Console.WriteLine("----------------------");
+        Console.WriteLine($"Order ID: {order.OrderId}");
+        Console.WriteLine($"Order Number: {order.OrderNumber}");
+        Console.WriteLine($"Product Name: {order.ProductName}");
+        Console.WriteLine($"Order Price: {order.OrderPrice}");
+        Console.WriteLine($"User ID: {order.UserId}");
+
+
+
+        if (order.Review != null)
+        {
+            Console.WriteLine("\nReview:");
+            Console.WriteLine($"Review ID: {order.Review.R_Id}");
+            Console.WriteLine($"Product ID: {order.Review.R_ProductId}");
+        }
+        else
+        {
+            Console.WriteLine("\nNo review available for this order.");
+        }
+    }
     
     static void Main(string[] args)
     {
