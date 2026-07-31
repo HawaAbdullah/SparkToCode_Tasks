@@ -151,9 +151,84 @@ class Program
             Console.WriteLine($"Product Price: {product.ProductPrice}");
         }
     }
+    void PlaceOrder()
+    {
+        if (LogInUserId == 0)
+        {
+            Console.WriteLine("Please login first.");
+            return;
+        }
+
+
+        Console.WriteLine(" Place New Order ");
+
+
+        var products = context.Products.ToList();
+
+
+        if (!products.Any())
+        {
+            Console.WriteLine("No products available.");
+            return;
+        }
+
+
+        Console.WriteLine("Available Products:");
+
+        foreach (var product in products)
+        {
+            Console.WriteLine(
+                $"{product.ProductId} - {product.ProductName} - {product.ProductPrice}"
+            );
+        }
+
+
+        Console.Write("\nEnter Product ID: ");
+        int productId = int.Parse(Console.ReadLine());
+
+
+        Product selectedProduct = context.Products
+            .FirstOrDefault(p => p.ProductId == productId);
+
+
+        if (selectedProduct == null)
+        {
+            Console.WriteLine("Product not found.");
+            return;
+        }
+
+
+
+        Order order = new Order
+        {
+            OrderNumber = new Random().Next(1000,9999),
+            OrderPrice = (double)selectedProduct.ProductPrice,
+            ProductName = selectedProduct.ProductName,
+            UserId = LogInUserId
+        };
+
+
+        order.Products = new List<Product>();
+
+        order.Products.Add(selectedProduct);
+
+
+        context.Orders.Add(order);
+
+        context.SaveChanges();
+
+
+        Console.WriteLine("Order placed successfully!");
+    }
     
     static void Main(string[] args)
     {
+        Program p = new Program();
+
+        p.RegisterUser();
+        p.AddCategory();
+        p.AddProduct();
+        p.ViewAllProducts();
         
         
 
